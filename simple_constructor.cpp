@@ -101,3 +101,71 @@ b.display();
 
     return 0;
 }
+
+
+
+
+#include <iostream>
+using namespace std;
+
+class ATM
+{
+private:
+    int balance;
+    int pin;
+
+public:
+    ATM()
+    {
+        balance = 5000;
+        pin = 1234;
+    }
+
+    void withdraw(int enteredPin, int amount)
+    {
+        try
+        {
+            if (enteredPin != pin)
+            {
+                throw "Wrong PIN!";
+            }
+
+            cout << "PIN Verified Successfully!" << endl;
+
+            try
+            {
+                if (amount > balance)
+                {
+                    throw "Insufficient Balance!";
+                }
+
+                balance = balance - amount;
+
+                cout << "Withdrawal Successful!" << endl;
+                cout << "Remaining Balance: "
+                     << balance << endl;
+            }
+            catch (const char* msg)
+            {
+                cout << "Transaction Error: "
+                     << msg << endl;
+            }
+        }
+        catch (const char* msg)
+        {
+            cout << "Login Error: "
+                 << msg << endl;
+        }
+    }
+};
+
+int main()
+{
+    ATM a;
+
+    a.withdraw(1234, 7000);
+
+    cout << "Program Continues..." << endl;
+
+    return 0;
+}
